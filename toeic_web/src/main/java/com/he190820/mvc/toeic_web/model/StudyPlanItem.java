@@ -3,6 +3,8 @@ package com.he190820.mvc.toeic_web.model;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "study_plan_items")
 @Getter
@@ -25,4 +27,6 @@ public class StudyPlanItem {
 
     @Column(name = "daily_question_count")
     private Integer dailyQuestionCount;
+    @Column(name = "updated_at", insertable = false, updatable = false)
+    private LocalDateTime updatedAt;
 }

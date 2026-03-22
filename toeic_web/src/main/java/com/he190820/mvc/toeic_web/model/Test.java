@@ -1,5 +1,6 @@
 package com.he190820.mvc.toeic_web.model;
 
+import com.he190820.mvc.toeic_web.enums.TestStatus;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
@@ -19,11 +20,18 @@ public class Test {
     private String description;
 
     @Column(name = "total_questions")
-    private Integer totalQuestions;
+    private int totalQuestions;
 
     @Column(name = "duration_minutes")
-    private Integer durationMinutes;
+    private int durationMinutes;
 
-    @Column(name = "created_at")
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", length = 20)
+    private TestStatus status = TestStatus.DRAFT;
+
+    @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", insertable = false, updatable = false)
+    private LocalDateTime updatedAt;
 }

@@ -1,5 +1,7 @@
 package com.he190820.mvc.toeic_web.model;
 
+import com.he190820.mvc.toeic_web.enums.TestStatus;
+import com.he190820.mvc.toeic_web.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -29,4 +31,10 @@ public class User {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", insertable = false, updatable = false)
+    private LocalDateTime updatedAt;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", length = 20)
+    private UserStatus status = UserStatus.ACTIVE;
 }

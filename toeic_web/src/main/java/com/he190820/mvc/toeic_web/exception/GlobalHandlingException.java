@@ -1,5 +1,6 @@
 package com.he190820.mvc.toeic_web.exception;
 import com.he190820.mvc.toeic_web.apiresponse.ApiResponse;
+import com.he190820.mvc.toeic_web.enums.ErrorCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;

@@ -3,6 +3,8 @@ package com.he190820.mvc.toeic_web.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "user_test_attempts")
@@ -34,4 +36,17 @@ public class UserTestAttempt {
 
     @Column(name = "total_score")
     private Integer totalScore;
+
+    @OneToMany(mappedBy = "attempt", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<UserAnswer> userAnswers = new ArrayList<>();
+
+    public void addUserAnswer(UserAnswer answer) {
+        userAnswers.add(answer);
+        answer.setAttempt(this);
+    }
+
+    public void removeUserAnswer(UserAnswer answer) {
+        userAnswers.remove(answer);
+        answer.setAttempt(null);
+    }
 }
