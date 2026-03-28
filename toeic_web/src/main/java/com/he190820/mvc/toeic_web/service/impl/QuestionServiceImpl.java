@@ -103,6 +103,11 @@ public class QuestionServiceImpl implements QuestionService {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public Question getQuestionById(Long id) {
+        return questionRepository.findById(id).orElseThrow(() -> new AppException(ErrorCode.QUESTION_NOT_FOUND));
+    }
+
     private void updateAnswersList(Question existingQuestion, List<AnswerUpdateRequest> requestAnswers) {
         if (requestAnswers == null || requestAnswers.isEmpty()) {
             throw new AppException(ErrorCode.ANSWERS_NOT_EMPTY);

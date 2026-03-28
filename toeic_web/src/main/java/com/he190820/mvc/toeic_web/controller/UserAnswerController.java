@@ -17,8 +17,9 @@ public class UserAnswerController {
     @PostMapping("/select")
     public ApiResponse<UserAnswerResponse> selectAnswer(@RequestBody AnswerSubmitionRequest answerSubmitionRequest) {
         ApiResponse<UserAnswerResponse> apiResponse = new ApiResponse<>();
-        UserAnswerResponse userAnswerResponse = new UserAnswerResponse();
-
+        UserAnswerResponse userAnswerResponse = userAnswerService.selectAnswer(answerSubmitionRequest);
+        apiResponse.setResult(userAnswerResponse);
+        apiResponse.setMessage("success");
         return apiResponse;
     }
 

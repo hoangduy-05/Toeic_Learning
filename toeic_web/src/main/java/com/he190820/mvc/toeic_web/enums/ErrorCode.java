@@ -66,6 +66,7 @@ public enum ErrorCode {
     QUESTION_CONTENT_BLANK(4005, "Question content must not be blank"),
     ANSWERS_NOT_EMPTY(4006, "A question must have at least one answer"), // Bổ sung
 
+    QUESTION_NOT_BELONG(4007, "This question does not belong to this test"),
     // ==========================================
     // QUESTION BUSINESS LOGIC (Prefix 44xx)
     // ==========================================
@@ -94,7 +95,8 @@ public enum ErrorCode {
 
 
     NOT_LOGIN(8001, "Not logged in"),
-    TESTID_NULL(8002, "Test ID must not be null");
+    TESTID_NULL(8002, "Test ID must not be null"),
+    ANSWER_NOT_BELONG_QUESTIOn(8003,"This answer does not belong to this question" );
     private int code;
     private String message;
 

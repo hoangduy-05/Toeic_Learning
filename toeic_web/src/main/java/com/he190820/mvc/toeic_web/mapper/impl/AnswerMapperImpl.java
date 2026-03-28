@@ -35,7 +35,6 @@ public class AnswerMapperImpl implements AnswerMapper {
         return AnswerResponse.builder()
                 .id(answer.getId())
                 .content(answer.getContent())
-                .isCorrect(answer.getIsCorrect())
                 .build();
     }
 }

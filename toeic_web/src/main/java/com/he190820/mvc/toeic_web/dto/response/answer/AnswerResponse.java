@@ -16,7 +16,6 @@ public class AnswerResponse {
 
     private String content;
 
-    private Boolean isCorrect;
 
 
 

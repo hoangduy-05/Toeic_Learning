@@ -79,8 +79,6 @@ public class UserServiceImpl implements UserService {
                 .orElseThrow(() -> new AppException(ErrorCode.USER_NOT_FOUND));
         u.setEmail(userUpdateRequest.getEmail());
         u.setPassword(EncryptPassword.encryptPassword(userUpdateRequest.getPassword()));
-        Role userRole = roleService.findById(userUpdateRequest.getRoleid());
-        u.setRole(userRole);
         userRepository.save(u);
         return userMapper.toUserResponse(u);
     }
